@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://sggq4y74ea8g"]
 
-[ext_resource type="Script" uid="uid://d4mcoo2tsmr6x" path="res://scene/character.gd" id="1_3x35j"]
+[ext_resource type="Script" uid="uid://dwgyb6bivqqtl" path="res://scripts/character.gd" id="1_3x35j"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3x35j"]
+radius = 112.0
+height = 480.0
 
 [node name="Live2dDisplay" type="Node2D" unique_id=664483651]
 script = ExtResource("1_3x35j")
@@ -11,9 +15,9 @@ anim_loop = false
 anim_loop_fade_in = true
 anim_expression = ""
 anim_motion = ""
-ParamAngleX = -6.214918
-ParamAngleY = 2.579397
-ParamAngleZ = -4.8827405
+ParamAngleX = -6.5807767
+ParamAngleY = -0.8429335
+ParamAngleZ = -0.6414204
 ParamCheek = 0.0
 ParamFaceInkOn = 0.0
 ParamEyeLOpen = 1.0
@@ -43,10 +47,10 @@ ParamMouthUp = 1.0
 ParamMouthDown = 0.0
 ParamMouthAngry = 0.0
 ParamMouthAngryLine = 0.0
-ParamBodyAngleX = 1.3976086
+ParamBodyAngleX = 1.6255535
 ParamBodyAngleY = 0.0
 ParamBodyAngleZ = 0.0
-ParamBreath = 0.25799355
+ParamBreath = 0.026503086
 ParamLeftShoulderUp = 0.0
 ParamRightShoulderUp = 0.0
 ParamArmLA01 = 0.0
@@ -74,25 +78,25 @@ ParamHandRB = 0.0
 ParamAllX = 0.0
 ParamAllY = 0.0
 ParamAllRotate = 0.0
-ParamHairFront = -0.021143973
-ParamHairSideL = -0.020755496
-ParamHairSideR = -0.020755496
-ParamHairBack = -0.02179654
-ParamHairBackR = -0.02110663
-ParamHairBackL = -0.02110663
-ParamoHairMesh = -0.022974297
-ParamHairFrontFuwa = 0.0010200463
-ParamHairSideFuwa = 0.001151296
-ParamHairBackFuwa = 0.0020284457
-ParamWing = -0.0048832013
-ParamRibbon = -0.002706114
-ParamHatBrim = -0.0022202495
-ParamHatTop = -0.0038825492
-ParamAccessory1 = -0.0035451676
-ParamAccessory2 = 0.0036153025
-ParamString = -0.0020832696
-ParamRobeL = -0.0024407324
-ParamRobeR = -0.0024407324
+ParamHairFront = -0.004227472
+ParamHairSideL = -0.0034459874
+ParamHairSideR = -0.0034459874
+ParamHairBack = -0.0045221504
+ParamHairBackR = -0.003897024
+ParamHairBackL = -0.003897024
+ParamoHairMesh = -0.00502553
+ParamHairFrontFuwa = 4.0272054e-05
+ParamHairSideFuwa = 0.0012787352
+ParamHairBackFuwa = 0.0028798687
+ParamWing = 0.0035974158
+ParamRibbon = 0.00087877945
+ParamHatBrim = 0.0041599763
+ParamHatTop = -0.0035799108
+ParamAccessory1 = 0.0029838271
+ParamAccessory2 = -0.002877831
+ParamString = 0.0018337474
+ParamRobeL = 0.002400212
+ParamRobeR = 0.002400212
 ParamRobeFuwa = 0.0
 ParamHeartMissOn = 0.0
 ParamHeartBackMissOn = 0.0
@@ -171,7 +175,7 @@ PartEyeBall = 1.0
 PartWandA = 1.0
 PartWandB = 1.0
 visible = false
-position = Vector2(561.5154, 324.35324)
+position = Vector2(1642.1678, -253.81992)
 scale = Vector2(0.075, 0.075)
 
 [node name="GDCubismEffectEyeBlink" type="GDCubismEffectEyeBlink" parent="GDCubismUserModel" unique_id=1504015103]
@@ -195,13 +199,15 @@ offset_right = 316.0
 offset_bottom = 247.0
 
 [node name="ModelContainer" type="SubViewportContainer" parent="." unique_id=1593737578]
-custom_minimum_size = Vector2(500, 600)
+custom_minimum_size = Vector2(400, 600)
 offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="ModelViewport" type="SubViewport" parent="ModelContainer" unique_id=1282895017]
 transparent_bg = true
-size = Vector2i(500, 600)
+handle_input_locally = false
+size = Vector2i(400, 600)
+render_target_update_mode = 4
 
 [node name="GDCubismUserModel" type="GDCubismUserModel" parent="ModelContainer/ModelViewport" unique_id=643494495]
 assets = "res://live2d/mao_pro_zh/runtime/mao_pro.model3.json"
@@ -209,15 +215,15 @@ anim_loop = false
 anim_loop_fade_in = true
 anim_expression = ""
 anim_motion = ""
-ParamAngleX = 6.968756
-ParamAngleY = -0.71300507
-ParamAngleZ = -4.401281
+ParamAngleX = -6.5807767
+ParamAngleY = -0.8429335
+ParamAngleZ = -0.6414204
 ParamCheek = 0.0
 ParamFaceInkOn = 0.0
-ParamEyeLOpen = 0.0
+ParamEyeLOpen = 1.0
 ParamEyeLSmile = 0.0
 ParamEyeLForm = 0.0
-ParamEyeROpen = 0.0
+ParamEyeROpen = 1.0
 ParamEyeRSmile = 0.0
 ParamEyeRForm = 0.0
 ParamEyeBallX = 0.0
@@ -241,10 +247,10 @@ ParamMouthUp = 1.0
 ParamMouthDown = 0.0
 ParamMouthAngry = 0.0
 ParamMouthAngryLine = 0.0
-ParamBodyAngleX = 1.7280809
+ParamBodyAngleX = 1.6255535
 ParamBodyAngleY = 0.0
 ParamBodyAngleZ = 0.0
-ParamBreath = 0.36992934
+ParamBreath = 0.026503086
 ParamLeftShoulderUp = 0.0
 ParamRightShoulderUp = 0.0
 ParamArmLA01 = 0.0
@@ -272,25 +278,25 @@ ParamHandRB = 0.0
 ParamAllX = 0.0
 ParamAllY = 0.0
 ParamAllRotate = 0.0
-ParamHairFront = -0.012525033
-ParamHairSideL = -0.013315247
-ParamHairSideR = -0.013315247
-ParamHairBack = -0.0125147095
-ParamHairBackR = -0.013082164
-ParamHairBackL = -0.013082164
-ParamoHairMesh = -0.011427604
-ParamHairFrontFuwa = -0.0025559298
-ParamHairSideFuwa = -0.0033538425
-ParamHairBackFuwa = -0.005926999
-ParamWing = -0.0047267606
-ParamRibbon = -0.0024925112
-ParamHatBrim = -0.005048938
-ParamHatTop = 0.003434172
-ParamAccessory1 = 0.002579661
-ParamAccessory2 = -0.0024893607
-ParamString = 0.0015953049
-ParamRobeL = 0.0021170436
-ParamRobeR = 0.0021170436
+ParamHairFront = -0.004227472
+ParamHairSideL = -0.0034459874
+ParamHairSideR = -0.0034459874
+ParamHairBack = -0.0045221504
+ParamHairBackR = -0.003897024
+ParamHairBackL = -0.003897024
+ParamoHairMesh = -0.00502553
+ParamHairFrontFuwa = 4.0272054e-05
+ParamHairSideFuwa = 0.0012787352
+ParamHairBackFuwa = 0.0028798687
+ParamWing = 0.0035974158
+ParamRibbon = 0.00087877945
+ParamHatBrim = 0.0041599763
+ParamHatTop = -0.0035799108
+ParamAccessory1 = 0.0029838271
+ParamAccessory2 = -0.002877831
+ParamString = 0.0018337474
+ParamRobeL = 0.002400212
+ParamRobeR = 0.002400212
 ParamRobeFuwa = 0.0
 ParamHeartMissOn = 0.0
 ParamHeartBackMissOn = 0.0
@@ -368,12 +374,20 @@ PartArmRB = 0.0
 PartEyeBall = 1.0
 PartWandA = 1.0
 PartWandB = 1.0
+position = Vector2(200, 400)
+scale = Vector2(0.075, 0.075)
 
 [node name="GDCubismEffectEyeBlink" type="GDCubismEffectEyeBlink" parent="ModelContainer/ModelViewport/GDCubismUserModel" unique_id=717866188]
 
 [node name="GDCubismEffectBreath" type="GDCubismEffectBreath" parent="ModelContainer/ModelViewport/GDCubismUserModel" unique_id=933564643]
 
 [node name="GDCubismEffectTargetPoint" type="GDCubismEffectTargetPoint" parent="ModelContainer/ModelViewport/GDCubismUserModel" unique_id=2002521227]
+
+[node name="HeadArea2D" type="Area2D" parent="ModelContainer" unique_id=766178668]
+top_level = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ModelContainer/HeadArea2D" unique_id=292053289]
+shape = SubResource("CapsuleShape2D_3x35j")
 
 [node name="DebugUI" type="Control" parent="." unique_id=812272955]
 layout_mode = 3
@@ -382,6 +396,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="ItemListMotion" type="ItemList" parent="DebugUI" unique_id=549894413]
+visible = false
 layout_mode = 0
 offset_left = 537.0
 offset_top = 18.0
@@ -389,6 +404,7 @@ offset_right = 849.0
 offset_bottom = 127.0
 
 [node name="ItemListExpression" type="ItemList" parent="DebugUI" unique_id=1175506452]
+visible = false
 layout_mode = 0
 offset_left = 545.0
 offset_top = 178.0
@@ -396,6 +412,7 @@ offset_right = 855.0
 offset_bottom = 275.0
 
 [node name="ItemListModel" type="ItemList" parent="DebugUI" unique_id=974703454]
+visible = false
 layout_mode = 0
 offset_left = 546.0
 offset_top = 321.0
@@ -404,6 +421,9 @@ offset_bottom = 409.0
 
 [connection signal="item_selected" from="ItemListMotion" to="." method="_on_item_list_motion_item_selected"]
 [connection signal="item_selected" from="ItemListExpression" to="." method="_on_item_list_expression_item_selected"]
+[connection signal="mouse_exited" from="ModelContainer" to="." method="_on_model_container_mouse_exited"]
+[connection signal="mouse_entered" from="ModelContainer/HeadArea2D" to="." method="_on_head_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="ModelContainer/HeadArea2D" to="." method="_on_head_area_2d_mouse_exited"]
 [connection signal="item_clicked" from="DebugUI/ItemListMotion" to="." method="_on_DebugUI_item_list_motion_item_clicked"]
 [connection signal="item_clicked" from="DebugUI/ItemListExpression" to="." method="_on_DebugUI_item_list_expression_item_clicked"]
 [connection signal="item_selected" from="DebugUI/ItemListModel" to="." method="_on_item_list_model_item_selected"]
