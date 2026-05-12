@@ -1,0 +1,139 @@
+<svg width="512" height="256" viewBox="0 0 512 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 
+    Comic Bubble 9-Slice Asset
+    Canvas: 512 x 256
+
+    Recommended 9-slice borders:
+    left:   112px
+    right:   64px
+    top:     64px
+    bottom:  72px
+
+    Slice lines:
+    x1 = 112
+    x2 = 448
+    y1 = 64
+    y2 = 184
+  -->
+
+  <!-- Shadow -->
+  <path
+    d="
+      M 66 29
+      H 444
+      C 469 29 489 49 489 74
+      V 163
+      C 489 188 469 208 444 208
+      H 129
+      C 119 208 109 206 100 202
+      C 89 219 75 232 54 241
+      C 62 224 64 211 61 201
+      C 40 195 25 175 25 152
+      V 74
+      C 25 49 45 29 66 29
+      Z
+    "
+    fill="#000000"
+    opacity="0.18"
+    transform="translate(5 6)"
+  />
+
+  <!-- Main bubble fill -->
+  <path
+    d="
+      M 64 24
+      H 442
+      C 468 24 488 44 488 70
+      V 160
+      C 488 186 468 206 442 206
+      H 128
+      C 117 206 107 204 98 200
+      C 86 218 72 232 48 242
+      C 57 224 59 211 56 199
+      C 35 191 24 174 24 151
+      V 70
+      C 24 44 44 24 64 24
+      Z
+    "
+    fill="#FFFFFF"
+  />
+
+  <!-- Slight inner highlight -->
+  <path
+    d="
+      M 70 39
+      H 432
+      C 450 39 464 53 464 71
+      V 86
+      C 464 93 458 99 451 99
+      H 61
+      C 54 99 48 93 48 86
+      V 71
+      C 48 53 62 39 70 39
+      Z
+    "
+    fill="#F7F7F7"
+    opacity="0.9"
+  />
+
+  <!-- Main comic outline -->
+  <path
+    d="
+      M 64 24
+      H 442
+      C 468 24 488 44 488 70
+      V 160
+      C 488 186 468 206 442 206
+      H 128
+      C 117 206 107 204 98 200
+      C 86 218 72 232 48 242
+      C 57 224 59 211 56 199
+      C 35 191 24 174 24 151
+      V 70
+      C 24 44 44 24 64 24
+      Z
+    "
+    stroke="#111111"
+    stroke-width="8"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+  />
+
+  <!-- Extra hand-drawn irregular outer line -->
+  <path
+    d="
+      M 66 28
+      C 52 28 29 43 29 70
+      V 148
+      C 29 171 39 187 60 195
+      C 66 208 63 222 56 235
+      C 73 226 85 213 96 196
+      C 106 202 118 203 130 203
+      H 440
+      C 464 203 483 184 483 160
+      V 72
+      C 483 47 464 29 440 29
+      H 66
+    "
+    stroke="#111111"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+    opacity="0.55"
+  />
+
+  <!-- Small comic accent marks -->
+  <path d="M 42 43 L 23 25" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 70 16 L 66 4" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 474 39 L 493 20" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Optional 9-slice guide lines, delete this group before production if needed -->
+  <g id="nine-slice-guides" opacity="0.35">
+    <line x1="112" y1="0" x2="112" y2="256" stroke="#FF00AA" stroke-width="2" stroke-dasharray="8 6"/>
+    <line x1="448" y1="0" x2="448" y2="256" stroke="#FF00AA" stroke-width="2" stroke-dasharray="8 6"/>
+    <line x1="0" y1="64" x2="512" y2="64" stroke="#00AEEF" stroke-width="2" stroke-dasharray="8 6"/>
+    <line x1="0" y1="184" x2="512" y2="184" stroke="#00AEEF" stroke-width="2" stroke-dasharray="8 6"/>
+
+    <rect x="112" y="64" width="336" height="120" fill="#00FF66" opacity="0.08"/>
+  </g>
+</svg>

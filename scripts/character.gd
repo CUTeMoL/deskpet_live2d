@@ -20,7 +20,7 @@ var _last_container_size: Vector2 = Vector2.ZERO # 记录上一次的容器尺�
 var color_h: float = 0.0
 
 func _ready() -> void:
-
+    GlobalSignal.motion_play.connect(live2d_model.start_motion)
     # 4. 加载模型
     #if model_asset_path != "":
         #live2d_model.assets = model_asset_path
@@ -65,7 +65,9 @@ func setup(pathname: String = ""):
     
     # 填充动作列表
     if pathname != "":
+        target_point.set_target(Vector2(0, 0))
         live2d_model.assets = pathname
+        
     var idx = 0
     var dict_motion = live2d_model.get_motions()
     $DebugUI/ItemListMotion.clear()
@@ -116,7 +118,11 @@ func recalc_model_position():
     # 同步更新视口尺寸
     model_viewport.size = container_size
     target_point.set_target(Vector2(0, 0))
-
+    if $DebugUI/ItemListMotion.item_count != 0:
+        var dict_motion = live2d_model.get_motions()
+        for k in dict_motion.keys():
+            for v in range(dict_motion[k]):
+                GlobalSignal.motion_play.emit(k,v,live2d_model.PRIORITY_NORMAL)
     _is_fitted = true
 
 # 关键修正：鼠标跟随只在自己的容器内生效，导入主场景不会错位
@@ -164,10 +170,22 @@ func _on_model_container_mouse_exited() -> void:
 func _process(_delta):
     pass
 
+func print_live2d_params(prefix: String = "") -> void:
+    print(
+        prefix,
+        " ParamAngleX=", live2d_model.get("ParamAngleX"),
+        " ParamAngleY=", live2d_model.get("ParamAngleY"),
+        " ParamAngleZ=", live2d_model.get("ParamAngleZ"),
+        " ParamBodyAngleX=", live2d_model.get("ParamBodyAngleX"),
+        " ParamBodyAngleY=", live2d_model.get("ParamBodyAngleY"),
+        " ParamEyeBallX=", live2d_model.get("ParamEyeBallX"),
+        " ParamEyeBallY=", live2d_model.get("ParamEyeBallY")
+    )
+
 # 选择动作并播放
 func _on_item_list_motion_item_selected(index):
     var motion = $DebugUI/ItemListMotion.get_item_metadata(index)
-    live2d_model.start_motion(motion.group, motion.no, GDCubismUserModel.PRIORITY_FORCE)
+    live2d_model.start_motion(motion.group, motion.no, live2d_model.PRIORITY_FORCE)
     print("播放:"+str(motion))
 
 # 选择表情并播放
@@ -185,7 +203,7 @@ func set_container_size(width: float, height: float):
 
 func _on_DebugUI_item_list_motion_item_clicked(index: int, at_position: Vector2, mouse_button_index: int) -> void:
     var motion = $DebugUI/ItemListMotion.get_item_metadata(index)
-    live2d_model.start_motion(motion.group, motion.no, GDCubismUserModel.PRIORITY_FORCE)
+    live2d_model.start_motion(motion.group, motion.no, live2d_model.PRIORITY_FORCE)
 
 
 
@@ -196,6 +214,7 @@ func _on_DebugUI_item_list_expression_item_clicked(index: int, at_position: Vect
 
 func _on_item_list_model_item_selected(index: int) -> void:
     print(index)
+    target_point.set_target(Vector2(0, 0))
     setup($DebugUI/ItemListModel.get_item_text(index))
 
 

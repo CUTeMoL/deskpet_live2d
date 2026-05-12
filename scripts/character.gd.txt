@@ -20,21 +20,7 @@ var _last_container_size: Vector2 = Vector2.ZERO # 记录上一次的容器尺�
 var color_h: float = 0.0
 
 func _ready() -> void:
-    # 1. 初始化容器尺寸（SubViewportContainer 唯一支持的尺寸控制方式）
-    if model_container.offset_right <= 40.0 and model_container.offset_bottom <= 40.0:
-        model_container.offset_right = default_container_width
-        model_container.offset_bottom = default_container_height
-    print("容器X:"+str(model_container.offset_right))
-    
-    # 记录初始尺寸
-    _last_container_size = Vector2(model_container.offset_right, model_container.offset_bottom)
-    
-    # 2. 视口尺寸和容器保持一致
-    model_viewport.size = _last_container_size
-    
-    # 3. 控制调试UI显示
-    debug_ui.visible = show_debug_ui
-    
+    GlobalSignal.motion_play.connect(live2d_model.start_motion)
     # 4. 加载模型
     #if model_asset_path != "":
         #live2d_model.assets = model_asset_path
@@ -62,6 +48,21 @@ func model3_search(dirname: String):
 
 
 func setup(pathname: String = ""):
+    # 1. 初始化容器尺寸（SubViewportContainer 唯一支持的尺寸控制方式）
+    if model_container.offset_right <= 40.0 and model_container.offset_bottom <= 40.0:
+        model_container.offset_right = default_container_width
+        model_container.offset_bottom = default_container_height
+    print("容器X:"+str(model_container.offset_right))
+    
+    # 记录初始尺寸
+    _last_container_size = Vector2(model_container.offset_right, model_container.offset_bottom)
+    
+    # 2. 视口尺寸和容器保持一致
+    model_viewport.size = _last_container_size
+    
+    # 3. 控制调试UI显示
+    debug_ui.visible = show_debug_ui
+    
     # 填充动作列表
     if pathname != "":
         live2d_model.assets = pathname
@@ -70,10 +71,12 @@ func setup(pathname: String = ""):
     $DebugUI/ItemListMotion.clear()
     for k in dict_motion.keys():
         for v in range(dict_motion[k]):
-            $DebugUI/ItemListMotion.add_item("%s_%d" % [k, v])
+            
+            idx = $DebugUI/ItemListMotion.add_item("%s_%d" % [k, v])
             $DebugUI/ItemListMotion.set_item_metadata(idx, {"group": k, "no": v})
-            idx += 1
-    
+            #idx += 1
+            print(idx)
+    print(dict_motion)
     # 填充表情列表
     $DebugUI/ItemListExpression.clear()
     for item in live2d_model.get_expressions():
@@ -113,7 +116,11 @@ func recalc_model_position():
     # 同步更新视口尺寸
     model_viewport.size = container_size
     target_point.set_target(Vector2(0, 0))
-
+    if $DebugUI/ItemListMotion.item_count != 0:
+        var dict_motion = live2d_model.get_motions()
+        for k in dict_motion.keys():
+            for v in range(dict_motion[k]):
+                GlobalSignal.motion_play.emit(k,v,live2d_model.PRIORITY_NORMAL)
     _is_fitted = true
 
 # 关键修正：鼠标跟随只在自己的容器内生效，导入主场景不会错位
@@ -136,10 +143,10 @@ func _input(event):
         # 模型坐标系：中心是(0,0)，Y轴朝上
         var target_x = (relative_x - 0.5) * 2.0
         var target_y = (0.5 - relative_y) * 2.0
-        print("container_local_pos:"+str(container_local_pos))
-        print("容器的局部坐标:"+str(container_local_pos))
-        print("视口的相对坐标:"+str(relative_x)+","+str(relative_y))
-        print("模型坐标系:"+str(target_x)+","+str(target_y))
+        #print("container_local_pos:"+str(container_local_pos))
+        #print("容器的局部坐标:"+str(container_local_pos))
+        #print("视口的相对坐标:"+str(relative_x)+","+str(relative_y))
+        #print("模型坐标系:"+str(target_x)+","+str(target_y))
         
         # ✅ 限制在-1~1范围内，防止鼠标移出容器后模型过度转动
         target_x = clamp(target_x, -1.0, 1.0)
@@ -155,6 +162,8 @@ func _input(event):
 # 鼠标离开自己的容器时回到正面
 func _on_model_container_mouse_exited() -> void:
     target_point.set_target(Vector2.ZERO)
+    if $DebugUI/ItemListMotion.item_count != 0:
+        _on_item_list_motion_item_selected( randi() % $DebugUI/ItemListMotion.item_count)
 
 func _process(_delta):
     pass
@@ -162,12 +171,14 @@ func _process(_delta):
 # 选择动作并播放
 func _on_item_list_motion_item_selected(index):
     var motion = $DebugUI/ItemListMotion.get_item_metadata(index)
-    live2d_model.start_motion(motion.group, motion.no, GDCubismUserModel.PRIORITY_FORCE)
+    live2d_model.start_motion(motion.group, motion.no, live2d_model.PRIORITY_FORCE)
+    print("播放:"+str(motion))
 
 # 选择表情并播放
 func _on_item_list_expression_item_selected(index):
     var expression_id = $DebugUI/ItemListExpression.get_item_text(index)
     live2d_model.start_expression(expression_id)
+    print("播放:"+str(expression_id))
 
 # ====================== 公共方法（主场景调用更方便） ======================
 # 在主场景里调用这个方法来设置模型显示尺寸
@@ -178,7 +189,7 @@ func set_container_size(width: float, height: float):
 
 func _on_DebugUI_item_list_motion_item_clicked(index: int, at_position: Vector2, mouse_button_index: int) -> void:
     var motion = $DebugUI/ItemListMotion.get_item_metadata(index)
-    live2d_model.start_motion(motion.group, motion.no, GDCubismUserModel.PRIORITY_FORCE)
+    live2d_model.start_motion(motion.group, motion.no, live2d_model.PRIORITY_FORCE)
 
 
 
